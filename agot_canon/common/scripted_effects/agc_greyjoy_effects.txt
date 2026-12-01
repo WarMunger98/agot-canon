@@ -25,7 +25,20 @@ agc_try_greyjoy_rebellion = {
 			limit = { current_date >= 8291.1.1 }
 			# Too late, or the realm has drifted too far. Let it go.
 			set_global_variable = { name = agc_greyjoy_rebellion_skipped value = yes }
+			remove_global_variable = agc_greyjoy_expected
 		}
+	}
+}
+
+# Game start. Tells Tales of Winterfell to hold "The Iron Fleet Burns"
+# until the rebellion has really been put down.
+agc_flag_greyjoy_expected = {
+	if = {
+		limit = {
+			NOT = { has_game_rule = agc_canon_events_off }
+			current_date < 8289.1.1
+		}
+		set_global_variable = { name = agc_greyjoy_expected value = yes }
 	}
 }
 
@@ -45,6 +58,9 @@ agc_send_theon_to_winterfell_or_wait = {
 agc_send_theon_to_winterfell = {
 	if = {
 		limit = {
+			# Tales of Winterfell's "The Iron Fleet Burns" ran, and its
+			# follow-up "The Ward Arrives" will bring Theon itself.
+			NOT = { has_global_variable = tow_done_lore_0006 }
 			character:Greyjoy_14 ?= { is_alive = yes }
 			character:Stark_3 ?= { is_alive = yes is_ruler = yes }
 			NOT = { character:Greyjoy_14 = { is_courtier_of = character:Stark_3 } }

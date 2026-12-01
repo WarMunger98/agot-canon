@@ -8,8 +8,9 @@
 #
 # When the war ends with the Iron Islands back under the throne,
 # Theon goes to Winterfell as Ned's ward. If Tales of Winterfell
-# is loaded, its own "The Iron Fleet Burns" scene gets the first
-# chance to bring him; we only step in if it hasn't after a year.
+# is loaded, it waits for global_var:agc_greyjoy_rebellion_crushed
+# before its "The Iron Fleet Burns" scene, whose follow-up brings
+# Theon. We only step in if that scene hasn't run after a year.
 #
 # Strict canon also kills Balon's elder sons as in the books:
 # Rodrik at Seagard early in the war, Maron at Pyke at the end.
@@ -85,6 +86,7 @@ agc_greyjoy.0002 = {
 		else = {
 			# The ironborn won. The books are off the table here.
 			set_global_variable = { name = agc_greyjoy_rebellion_won value = yes }
+			remove_global_variable = agc_greyjoy_expected
 		}
 	}
 }
