@@ -1,0 +1,89 @@
+﻿############################################################
+# AGOT CANON :: plot armour
+#
+# Keeps the book's main characters alive until the date they
+# die in the books. After that date the protection comes off and
+# the game (or a later canon event) decides what happens.
+#
+# Plot armour only stops "random" deaths: illness, old age and
+# murder plots. Scripted deaths (an execution event, a story
+# event that kills someone) still happen. Battle deaths are not
+# covered yet.
+#
+# Dates: AGOT's own history files where it gives one (marked
+# AGOT). The rest are book years, rounded (marked book), and
+# are easy to change in the table below.
+# Game years are AC + 8000.
+############################################################
+
+# Run on game start and every year.
+agc_refresh_plot_armour = {
+	# ---- Dies in the first book ----
+	agc_armour = { ID = Arryn_3 UNTIL = 8298.2.24 }      # Jon Arryn (AGOT)
+	agc_armour = { ID = Baratheon_2 UNTIL = 8298.9.1 }   # Robert (book, 298)
+	agc_armour = { ID = Stark_4 UNTIL = 8298.6.15 }      # Benjen goes missing (AGOT)
+	agc_armour = { ID = Stark_3 UNTIL = 8299.1.1 }       # Ned (book, end of 298)
+
+	# ---- Dies in the second and third books ----
+	agc_armour = { ID = Baratheon_4 UNTIL = 8299.6.12 }  # Renly (AGOT)
+	agc_armour = { ID = Greyjoy_5 UNTIL = 8299.11.15 }   # Balon (AGOT)
+	agc_armour = { ID = Tully_4 UNTIL = 8299.12.15 }     # Catelyn, Red Wedding (AGOT)
+	agc_armour = { ID = Stark_6 UNTIL = 8299.12.15 }     # Robb, Red Wedding (AGOT date for Catelyn)
+	agc_armour = { ID = Tully_1 UNTIL = 8299.9.1 }       # Hoster Tully (book, 299)
+	agc_armour = { ID = Tully_6 UNTIL = 8300.2.9 }       # Lysa (AGOT)
+
+	# ---- Alive at the end of the books so far ----
+	# Jon's own death and return belong to Tales of Winterfell's story.
+	agc_armour = { ID = Stark_7 UNTIL = 8301.1.1 }       # Jon
+	agc_armour = { ID = Reed_1 UNTIL = 8301.1.1 }        # Howland
+	agc_armour = { ID = Reed_2 UNTIL = 8301.1.1 }        # Meera
+	agc_armour = { ID = Reed_3 UNTIL = 8301.1.1 }        # Jojen
+	agc_armour = { ID = Greyjoy_14 UNTIL = 8301.1.1 }    # Theon
+	agc_armour = { ID = Baratheon_3 UNTIL = 8301.1.1 }   # Stannis
+	agc_armour = { ID = Targaryen_9 UNTIL = 8301.1.1 }   # Daenerys
+
+	# ---- Ned and Catelyn's children ----
+	# With AGOT's Canon Children rule on, the children born after the
+	# bookmark are new characters without fixed IDs, so find them
+	# through their parents instead.
+	character:Stark_3 ?= {
+		every_child = {
+			limit = { mother ?= character:Tully_4 }
+			agc_armour_this = { UNTIL = 8301.1.1 }
+		}
+	}
+}
+
+# One character by history ID. Safe if the ID doesn't exist.
+agc_armour = {
+	character:$ID$ ?= {
+		agc_armour_this = { UNTIL = $UNTIL$ }
+	}
+}
+
+# The current scope.
+agc_armour_this = {
+	# Take off whatever this character has now, then put on the right one.
+	if = {
+		limit = { has_character_modifier = agc_plot_armour_strong_modifier }
+		remove_character_modifier = agc_plot_armour_strong_modifier
+	}
+	if = {
+		limit = { has_character_modifier = agc_plot_armour_light_modifier }
+		remove_character_modifier = agc_plot_armour_light_modifier
+	}
+	if = {
+		limit = {
+			is_alive = yes
+			current_date < $UNTIL$
+		}
+		if = {
+			limit = { has_game_rule = agc_plot_armour_strong }
+			add_character_modifier = { modifier = agc_plot_armour_strong_modifier }
+		}
+		else_if = {
+			limit = { has_game_rule = agc_plot_armour_light }
+			add_character_modifier = { modifier = agc_plot_armour_light_modifier }
+		}
+	}
+}

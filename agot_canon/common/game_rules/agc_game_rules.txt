@@ -1,0 +1,17 @@
+﻿############################################################
+# AGOT CANON :: game rules
+# Shown in AGOT's own canon category, next to Canon Children.
+############################################################
+
+agc_plot_armour = {
+	categories = {
+		agot
+		agot_canon
+	}
+
+	default = agc_plot_armour_strong
+
+	agc_plot_armour_strong = {}
+	agc_plot_armour_light = {}
+	agc_plot_armour_off = {}
+}

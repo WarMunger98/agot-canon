@@ -1,0 +1,23 @@
+﻿############################################################
+# AGOT CANON :: character modifiers
+############################################################
+
+# Strong: very hard to kill by illness, age or a murder plot.
+agc_plot_armour_strong_modifier = {
+	icon = health_positive
+	health = 3
+	life_expectancy = 20
+	epidemic_resistance = 100
+	enemy_hostile_scheme_success_chance_max_add = -90
+	enemy_hostile_scheme_success_chance_add = -50
+}
+
+# Light: better odds, but things can still go wrong.
+agc_plot_armour_light_modifier = {
+	icon = health_positive
+	health = 1
+	life_expectancy = 10
+	epidemic_resistance = 40
+	enemy_hostile_scheme_success_chance_max_add = -40
+	enemy_hostile_scheme_success_chance_add = -20
+}

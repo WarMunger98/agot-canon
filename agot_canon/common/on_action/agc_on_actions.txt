@@ -1,0 +1,25 @@
+﻿############################################################
+# AGOT CANON :: on_actions
+# Only appends to existing lists, so it merges with AGOT and
+# Tales of Winterfell instead of replacing them.
+############################################################
+
+on_game_start_after_lobby = {
+	on_actions = { agc_on_game_start }
+}
+
+yearly_global_pulse = {
+	on_actions = { agc_yearly_pulse }
+}
+
+agc_on_game_start = {
+	effect = {
+		agc_refresh_plot_armour = yes
+	}
+}
+
+agc_yearly_pulse = {
+	effect = {
+		agc_refresh_plot_armour = yes
+	}
+}

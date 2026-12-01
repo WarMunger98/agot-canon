@@ -1,0 +1,13 @@
+﻿l_english:
+ rule_agc_plot_armour: "Canon Plot Armour"
+ setting_agc_plot_armour_strong: "Strong"
+ setting_agc_plot_armour_strong_desc: "The book's main characters are very hard to kill by illness, old age or murder plots until the year they die in the books."
+ setting_agc_plot_armour_light: "Light"
+ setting_agc_plot_armour_light_desc: "The book's main characters get better odds against illness, old age and murder plots, but can still die early."
+ setting_agc_plot_armour_off: "Off"
+ setting_agc_plot_armour_off_desc: "No protection. Anyone can die at any time."
+
+ agc_plot_armour_strong_modifier: "Plot Armour"
+ agc_plot_armour_strong_modifier_desc: "This character has a part to play in the story yet."
+ agc_plot_armour_light_modifier: "Plot Armour"
+ agc_plot_armour_light_modifier_desc: "This character has a part to play in the story yet, though fate is not certain."
