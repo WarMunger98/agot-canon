@@ -15,3 +15,16 @@ agc_plot_armour = {
 	agc_plot_armour_light = {}
 	agc_plot_armour_off = {}
 }
+
+agc_canon_events = {
+	categories = {
+		agot
+		agot_canon
+	}
+
+	default = agc_canon_events_standard
+
+	agc_canon_events_strict = {}
+	agc_canon_events_standard = {}
+	agc_canon_events_off = {}
+}

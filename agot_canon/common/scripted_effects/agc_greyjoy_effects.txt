@@ -1,0 +1,60 @@
+﻿############################################################
+# AGOT CANON :: Greyjoy's Rebellion effects
+############################################################
+
+# Yearly. Starts the rebellion in 8289 if the realm still looks canon.
+agc_try_greyjoy_rebellion = {
+	if = {
+		limit = {
+			NOT = { has_game_rule = agc_canon_events_off }
+			NOT = { exists = global_var:agc_greyjoy_rebellion_started }
+			NOT = { exists = global_var:agc_greyjoy_rebellion_skipped }
+			current_date >= 8289.1.1
+		}
+		if = {
+			limit = {
+				current_date < 8291.1.1
+				agc_greyjoy_rebellion_can_start = yes
+			}
+			# Balon moves in the spring.
+			character:Greyjoy_5 = {
+				trigger_event = { id = agc_greyjoy.0001 days = { 30 90 } }
+			}
+		}
+		else_if = {
+			limit = { current_date >= 8291.1.1 }
+			# Too late, or the realm has drifted too far. Let it go.
+			set_global_variable = { name = agc_greyjoy_rebellion_skipped value = yes }
+		}
+	}
+}
+
+# Theon to Winterfell now, or give Tales of Winterfell a year to do it.
+agc_send_theon_to_winterfell_or_wait = {
+	if = {
+		limit = { exists = global_var:tow_ned }
+		character:Greyjoy_14 ?= {
+			trigger_event = { id = agc_greyjoy.0003 days = 365 }
+		}
+	}
+	else = {
+		agc_send_theon_to_winterfell = yes
+	}
+}
+
+agc_send_theon_to_winterfell = {
+	if = {
+		limit = {
+			character:Greyjoy_14 ?= { is_alive = yes }
+			character:Stark_3 ?= { is_alive = yes is_ruler = yes }
+			NOT = { character:Greyjoy_14 = { is_courtier_of = character:Stark_3 } }
+		}
+		character:Stark_3 = {
+			add_courtier = character:Greyjoy_14
+		}
+		character:Greyjoy_14 = {
+			add_character_flag = agc_ward_of_winterfell
+		}
+	}
+	set_global_variable = { name = agc_theon_sent_north value = yes }
+}

@@ -7,6 +7,14 @@
  setting_agc_plot_armour_off: "Off"
  setting_agc_plot_armour_off_desc: "No protection. Anyone can die at any time."
 
+ rule_agc_canon_events: "Canon Events"
+ setting_agc_canon_events_strict: "Strict"
+ setting_agc_canon_events_strict_desc: "Book events start on time if the realm still looks like the books, and their outcomes follow the books too, including the deaths that come with them."
+ setting_agc_canon_events_standard: "Standard"
+ setting_agc_canon_events_standard_desc: "Book events start on time if the realm still looks like the books. How they end is up to the game."
+ setting_agc_canon_events_off: "Off"
+ setting_agc_canon_events_off_desc: "No scripted book events from this mod."
+
  agc_plot_armour_strong_modifier: "Plot Armour"
  agc_plot_armour_strong_modifier_desc: "This character has a part to play in the story yet."
  agc_plot_armour_light_modifier: "Plot Armour"

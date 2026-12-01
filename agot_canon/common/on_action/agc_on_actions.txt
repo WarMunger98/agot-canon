@@ -21,5 +21,6 @@ agc_on_game_start = {
 agc_yearly_pulse = {
 	effect = {
 		agc_refresh_plot_armour = yes
+		agc_try_greyjoy_rebellion = yes
 	}
 }

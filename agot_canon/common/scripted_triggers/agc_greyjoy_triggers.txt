@@ -1,0 +1,30 @@
+﻿############################################################
+# AGOT CANON :: Greyjoy's Rebellion triggers
+############################################################
+
+# The realm still looks like the books: Robert is king, Balon
+# holds the Iron Islands as his direct vassal, and isn't already
+# at war with him.
+agc_greyjoy_rebellion_can_start = {
+	NOT = { exists = global_var:agc_greyjoy_rebellion_started }
+	character:Baratheon_2 ?= {
+		is_alive = yes
+		this = title:h_the_iron_throne.holder
+	}
+	character:Greyjoy_5 ?= {
+		is_alive = yes
+		this = title:e_the_iron_islands.holder
+		is_independent_ruler = no
+		liege = title:h_the_iron_throne.holder
+		NOT = { is_at_war_with = title:h_the_iron_throne.holder }
+	}
+}
+
+# Whoever holds the Iron Islands is still fighting the throne.
+agc_greyjoy_war_ongoing = {
+	exists = title:e_the_iron_islands.holder
+	exists = title:h_the_iron_throne.holder
+	title:e_the_iron_islands.holder = {
+		is_at_war_with = title:h_the_iron_throne.holder
+	}
+}

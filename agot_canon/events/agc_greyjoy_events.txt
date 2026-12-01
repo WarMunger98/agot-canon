@@ -1,0 +1,99 @@
+﻿############################################################
+# AGOT CANON :: Greyjoy's Rebellion (289 AC)
+#
+# In 8289, if the realm still looks like the books (Robert on
+# the Iron Throne, Balon Lord of the Iron Islands and Robert's
+# vassal), Balon crowns himself and rises. The war itself is
+# AGOT's own independence war, so AGOT's mega-war system runs it.
+#
+# When the war ends with the Iron Islands back under the throne,
+# Theon goes to Winterfell as Ned's ward. If Tales of Winterfell
+# is loaded, its own "The Iron Fleet Burns" scene gets the first
+# chance to bring him; we only step in if it hasn't after a year.
+#
+# Strict canon also kills Balon's elder sons as in the books:
+# Rodrik at Seagard early in the war, Maron at Pyke at the end.
+############################################################
+
+namespace = agc_greyjoy
+
+# Balon rises. Fired on Balon from the 8289 yearly pulse.
+agc_greyjoy.0001 = {
+	hidden = yes
+
+	trigger = {
+		agc_greyjoy_rebellion_can_start = yes
+	}
+
+	immediate = {
+		set_global_variable = { name = agc_greyjoy_rebellion_started value = yes }
+		set_global_variable = { name = agc_greyjoy_war_months value = 0 }
+		start_war = {
+			cb = agot_independence_war
+			target = title:h_the_iron_throne.holder
+		}
+		character:Greyjoy_14 ?= {
+			trigger_event = { id = agc_greyjoy.0002 days = 30 }
+		}
+	}
+}
+
+# Monthly check on the war, run on Theon.
+agc_greyjoy.0002 = {
+	hidden = yes
+
+	immediate = {
+		change_global_variable = { name = agc_greyjoy_war_months add = 1 }
+
+		# Strict: Rodrik falls at Seagard, about two months in.
+		if = {
+			limit = {
+				has_game_rule = agc_canon_events_strict
+				global_var:agc_greyjoy_war_months >= 2
+				character:Greyjoy_11 ?= { is_alive = yes }
+			}
+			character:Greyjoy_11 = {
+				death = { death_reason = death_battle }
+			}
+		}
+
+		if = {
+			limit = { agc_greyjoy_war_ongoing = yes }
+			# Still fighting. Check again next month.
+			if = {
+				limit = { is_alive = yes }
+				trigger_event = { id = agc_greyjoy.0002 days = 30 }
+			}
+		}
+		else_if = {
+			limit = {
+				title:e_the_iron_islands.holder ?= { is_independent_ruler = no }
+			}
+			# The rebellion failed, as in the books.
+			set_global_variable = { name = agc_greyjoy_rebellion_crushed value = yes }
+			if = {
+				limit = {
+					has_game_rule = agc_canon_events_strict
+					character:Greyjoy_12 ?= { is_alive = yes }
+				}
+				character:Greyjoy_12 = {
+					death = { death_reason = death_battle }
+				}
+			}
+			agc_send_theon_to_winterfell_or_wait = yes
+		}
+		else = {
+			# The ironborn won. The books are off the table here.
+			set_global_variable = { name = agc_greyjoy_rebellion_won value = yes }
+		}
+	}
+}
+
+# Tales of Winterfell had a year to bring Theon north. If it hasn't, we do.
+agc_greyjoy.0003 = {
+	hidden = yes
+
+	immediate = {
+		agc_send_theon_to_winterfell = yes
+	}
+}
